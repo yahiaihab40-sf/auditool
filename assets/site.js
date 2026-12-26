@@ -8,8 +8,8 @@
 
   /* ---------- language ---------- */
   var MSG = {
-    en: { need: 'Please fill in your name, company, and a valid work email.', sending: 'Sending your request…', fail: 'Something went wrong and the request was not sent. Please try again, or email hello@3d-pi.com or call +20 122 210 8577.', preview: 'This is a design preview, so nothing was sent.', title: 'AUDITool | Internal Audit Management System', wa: 'Hello AUDITool team, I have an inquiry about AUDITool.', nav: 'Primary', lang: 'Language', menu: 'Menu', revs: 'Customer reviews', prev: 'Previous review', next: 'Next review', pause: 'Pause', play: 'Play', rneed: 'Please choose a rating, write your review, and fill in your name, company, and a valid work email.', ragree: 'Please tick the box so we can publish your review.', drag: 'Compare the English and Arabic layouts' },
-    ar: { need: 'اكتب الاسم والشركة وبريد عمل صحيحًا.', sending: 'نرسل طلبك الآن…', fail: 'لم يُرسَل الطلب بسبب خطأ. حاول مرة أخرى، أو راسلنا على hello@3d-pi.com أو اتصل بنا على ‎+20 122 210 8577.', preview: 'هذه معاينة للتصميم، ولم يُرسَل أي طلب.', title: 'AUDITool | نظام إدارة المراجعة الداخلية', wa: 'مرحبًا فريق AUDITool، لديّ استفسار بخصوص AUDITool.', nav: 'التنقل الرئيسي', lang: 'اللغة', menu: 'القائمة', revs: 'آراء العملاء', prev: 'الرأي السابق', next: 'الرأي التالي', pause: 'إيقاف مؤقت', play: 'تشغيل', rneed: 'اختر التقييم، واكتب رأيك واسمك وشركتك وبريد عمل صحيحًا.', ragree: 'ضع علامة على الموافقة حتى نتمكن من نشر رأيك.', drag: 'قارن بين التخطيط الإنجليزي والعربي' }
+    en: { need: 'Please fill in your name, company, and a valid work email.', sending: 'Sending your request…', fail: 'Something went wrong and the request was not sent. Please try again, or email hello@3d-pi.com or call +20 122 210 8577.', preview: 'This is a design preview, so nothing was sent.', title: 'AUDITool | Internal Audit Management System', wa: 'Hello AUDITool team, I have an inquiry about AUDITool.', nav: 'Primary', lang: 'Language', menu: 'Menu', revs: 'Customer reviews', prev: 'Previous review', next: 'Next review', pause: 'Pause', play: 'Play', words: ['Press a star to start', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'], low: 'What should we improve?', high: 'What worked best for you?', rneed: 'Please choose a rating, write your review, and fill in your name, company, and a valid work email.', ragree: 'Please tick the box so we can publish your review.', drag: 'Compare the English and Arabic layouts' },
+    ar: { need: 'اكتب الاسم والشركة وبريد عمل صحيحًا.', sending: 'نرسل طلبك الآن…', fail: 'لم يُرسَل الطلب بسبب خطأ. حاول مرة أخرى، أو راسلنا على hello@3d-pi.com أو اتصل بنا على ‎+20 122 210 8577.', preview: 'هذه معاينة للتصميم، ولم يُرسَل أي طلب.', title: 'AUDITool | نظام إدارة المراجعة الداخلية', wa: 'مرحبًا فريق AUDITool، لديّ استفسار بخصوص AUDITool.', nav: 'التنقل الرئيسي', lang: 'اللغة', menu: 'القائمة', revs: 'آراء العملاء', prev: 'الرأي السابق', next: 'الرأي التالي', pause: 'إيقاف مؤقت', play: 'تشغيل', words: ['اختر نجمة للبدء', 'ضعيف', 'مقبول', 'جيد', 'جيد جدًا', 'ممتاز'], low: 'ما الذي يحتاج إلى تحسين؟', high: 'ما أكثر ما أفادك؟', rneed: 'اختر التقييم، واكتب رأيك واسمك وشركتك وبريد عمل صحيحًا.', ragree: 'ضع علامة على الموافقة حتى نتمكن من نشر رأيك.', drag: 'قارن بين التخطيط الإنجليزي والعربي' }
   };
   var nodes = $$('[data-i]'), EN = {}, lang = 'en', scene = null;
   nodes.forEach(function (n) { if (!(n.dataset.i in EN)) EN[n.dataset.i] = n.innerHTML; });
@@ -60,6 +60,7 @@
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
     $('#status').textContent = $('#rstatus').textContent = '';
     if (scene) { scene.resize(); measure(); }
+    if (rform) rated();
     try { localStorage.setItem('auditool-lang', l); } catch (e) {}
   }
   function setLang(l) {
@@ -167,9 +168,22 @@
   });
 
   /* ---------- review form: arrives by email, and is added to reviews.js once checked ---------- */
-  $('#v-open').addEventListener('click', function () { var f = $('#rform'), v = f.hidden; f.hidden = !v; this.setAttribute('aria-expanded', String(v)); if (v) $('.stars input', f).focus({ preventScroll: true }); });
+  var rform = $('#rform'), more = $('#rmore');
+  function rated(peek) {
+    var on = $('.stars input:checked'), n = peek || (on ? +on.value : 0);
+    $('#v-word').textContent = MSG[lang].words[n];
+    if (on) $('label[for="r-text"]').textContent = MSG[lang][+on.value > 3 ? 'high' : 'low'];
+  }
+  function openForm() { more.hidden = false; $('#v-open').hidden = true; rform.classList.remove('beckon'); }
+  $('#v-open').addEventListener('click', function () { openForm(); $('.stars input').focus({ preventScroll: true }); });
+  $$('.stars label').forEach(function (el, i) {
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') rated(i + 1); });
+    el.addEventListener('pointerleave', function () { rated(); });
+  });
+  $('.stars').addEventListener('change', function () { openForm(); rated(); });
+  rform.classList.add('beckon'); rated();
   $('#rform').addEventListener('submit', function (e) {
-    e.preventDefault();
+    e.preventDefault(); if (more.hidden) { openForm(); return; }
     var f = e.target, v = function (n) { return f.elements[n].value.trim(); }, st = $('#rstatus'), btn = $('button[type=submit]', f);
     if (!v('stars') || !v('review') || !v('name') || !v('company') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { st.textContent = MSG[lang].rneed; return; }
     if (!f.elements.agree.checked) { st.textContent = MSG[lang].ragree; return; }
