@@ -11,6 +11,8 @@
     en: { need: 'Please fill in your name, company, and a valid work email, and accept the privacy notice.', sending: 'Sending your request…', fail: 'Something went wrong and the request was not sent. Please try again, or email hello@3d-pi.com or call +20 122 210 8577.', preview: 'This is a design preview, so nothing was sent.', title: 'AUDITool | Internal Audit Management System', wa: 'Hello AUDITool team, I have an inquiry about AUDITool.', nav: 'Primary', lang: 'Language', menu: 'Menu', revs: 'Customer reviews', revh: 'What audit teams say about AUDITool.', first: 'Be the first to review AUDITool.', prev: 'Previous review', next: 'Next review', pause: 'Pause', play: 'Play', words: ['Press a star to start', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'], low: 'What should we improve?', high: 'What worked best for you?', rneed: 'Please choose a rating, write your review, and fill in your name.', rmail: 'Please correct the email address, or leave it empty.', ragree: 'Please tick both boxes so we can receive and publish your review.', drag: 'Compare the English and Arabic layouts' },
     ar: { need: 'اكتب الاسم والشركة وبريد عمل صحيحًا، ووافق على إشعار الخصوصية.', sending: 'نرسل طلبك الآن…', fail: 'لم يُرسَل الطلب بسبب خطأ. حاول مرة أخرى، أو راسلنا على hello@3d-pi.com أو اتصل بنا على ‎+20 122 210 8577.', preview: 'هذه معاينة للتصميم، ولم يُرسَل أي طلب.', title: 'AUDITool | نظام إدارة المراجعة الداخلية', wa: 'مرحبًا فريق AUDITool، لديّ استفسار بخصوص AUDITool.', nav: 'التنقل الرئيسي', lang: 'اللغة', menu: 'القائمة', revs: 'آراء العملاء', revh: 'رأي فرق المراجعة في AUDITool.', first: 'كن أول من يكتب رأيه في AUDITool.', prev: 'الرأي السابق', next: 'الرأي التالي', pause: 'إيقاف مؤقت', play: 'تشغيل', words: ['اختر نجمة للبدء', 'ضعيف', 'مقبول', 'جيد', 'جيد جدًا', 'ممتاز'], low: 'ما الذي يحتاج إلى تحسين؟', high: 'ما أكثر ما أفادك؟', rneed: 'اختر التقييم، واكتب رأيك واسمك.', rmail: 'صحّح البريد الإلكتروني أو اتركه فارغًا.', ragree: 'ضع علامة على خانتي الموافقة حتى نستلم رأيك وننشره.', drag: 'قارن بين التخطيط الإنجليزي والعربي' }
   };
+  /* top ribbon: four copies of the labels, so the loop has no gap on wide screens */
+  var labels = $('.strip ul'); for (var n = 0; n < 3; n++) labels.parentNode.appendChild(labels.cloneNode(true)).setAttribute('aria-hidden', 'true');
   var nodes = $$('[data-i]'), EN = {}, lang = 'en', scene = null;
   nodes.forEach(function (n) { if (!(n.dataset.i in EN)) EN[n.dataset.i] = n.innerHTML; });
 
@@ -79,7 +81,7 @@
   /* ---------- 3D film: scroll position becomes one number, 0 to 8 ---------- */
   var film = $('#film'), says = $$('.say'), stops = [$('#hero'), $('#intro')].concat($$('.film ol .step'), [$('#fin')]), pos = [], rail = $$('#rail a'), heroRows = $$('#hero>.wrap'), vh = innerHeight, hang = 0, heroB = 500;
   function measure() {
-    vh = innerHeight; heroB = $('.hero-copy').offsetHeight + 100;
+    vh = innerHeight; heroB = $('.hero-copy').offsetHeight + 138;
     /* each caption pins where its row meets --hang; the model holds a little longer, then turns as the next caption arrives */
     var small = innerWidth < 860; hang = small ? (innerWidth > 560 ? vh * .74 : vh - 84) : vh / 2;
     says.forEach(function (e) { e.style.setProperty('--h', e.offsetHeight + 'px'); });

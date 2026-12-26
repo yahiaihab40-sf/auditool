@@ -196,7 +196,7 @@ window.AuditScene = function (canvas, opt) {
     var x = opt.rtl() ? -1 : 1, D;
     /* on a phone the pie sits in whatever room is left under the headline and buttons */
     var gap = phone ? opt.heroBottom() + 6 : 0, hd = phone ? Math.max(W * .5, Math.min(W * .66, (HH - gap) * .84)) : 0;
-    if (n === 0) return { el: 73, D: phone ? hd : Math.min(W * .32, HH * .58), sx: phone ? 0 : .235 * x, sy: phone ? (gap + hd * .66) / HH - .5 : .02, rot: LOGO, ex: 0, tz: 0, ty: 0, roll: .3 };
+    if (n === 0) return { el: 73, D: phone ? hd : Math.min(W * .32, HH * .54), sx: phone ? 0 : .235 * x, sy: phone ? (gap + hd * .66) / HH - .5 : .05, rot: LOGO, ex: 0, tz: 0, ty: 0, roll: .3 };
     if (n === 1) return { el: 46, D: phone ? W * .62 : Math.min(W * .32, HH * .6), sx: phone ? 0 : -.235 * x, sy: phone ? -.18 : .02, rot: 1.2, ex: .34, tz: 0, ty: 0, roll: 0 };
     if (n === 8) return { el: 73, D: phone ? W * .62 : Math.min(W * .32, HH * .6), sx: phone ? 0 : -.235 * x, sy: phone ? -.17 : .02, rot: dir > 0 ? LOGO - 2 * PI : LOGO, ex: 0, tz: 0, ty: 0, roll: .3 };
     return { el: 40, D: phone ? W * 1.22 : Math.min(W * .48, HH * .92), sx: phone ? 0 : -.235 * x, sy: phone ? -.165 : .03, rot: -(n - 2) * PI / 3 * dir, ex: .05, tz: .35, ty: .1, roll: 0 };
