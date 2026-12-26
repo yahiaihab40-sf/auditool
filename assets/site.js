@@ -8,26 +8,26 @@
 
   /* ---------- language ---------- */
   var MSG = {
-    en: { need: 'Please fill in your name, company, and a valid work email.', sending: 'Sending your request…', fail: 'Something went wrong and the request was not sent. Please try again, or email hello@3d-pi.com or call +20 122 210 8577.', preview: 'This is a design preview, so nothing was sent.', title: 'AUDITool | Internal Audit Management System', wa: 'Hello AUDITool team, I have an inquiry about AUDITool.', nav: 'Primary', lang: 'Language', menu: 'Menu', revs: 'Customer reviews', prev: 'Previous review', next: 'Next review', pause: 'Pause', play: 'Play', words: ['Press a star to start', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'], low: 'What should we improve?', high: 'What worked best for you?', rneed: 'Please choose a rating, write your review, and fill in your name, company, and a valid work email.', ragree: 'Please tick the box so we can publish your review.', drag: 'Compare the English and Arabic layouts' },
-    ar: { need: 'اكتب الاسم والشركة وبريد عمل صحيحًا.', sending: 'نرسل طلبك الآن…', fail: 'لم يُرسَل الطلب بسبب خطأ. حاول مرة أخرى، أو راسلنا على hello@3d-pi.com أو اتصل بنا على ‎+20 122 210 8577.', preview: 'هذه معاينة للتصميم، ولم يُرسَل أي طلب.', title: 'AUDITool | نظام إدارة المراجعة الداخلية', wa: 'مرحبًا فريق AUDITool، لديّ استفسار بخصوص AUDITool.', nav: 'التنقل الرئيسي', lang: 'اللغة', menu: 'القائمة', revs: 'آراء العملاء', prev: 'الرأي السابق', next: 'الرأي التالي', pause: 'إيقاف مؤقت', play: 'تشغيل', words: ['اختر نجمة للبدء', 'ضعيف', 'مقبول', 'جيد', 'جيد جدًا', 'ممتاز'], low: 'ما الذي يحتاج إلى تحسين؟', high: 'ما أكثر ما أفادك؟', rneed: 'اختر التقييم، واكتب رأيك واسمك وشركتك وبريد عمل صحيحًا.', ragree: 'ضع علامة على الموافقة حتى نتمكن من نشر رأيك.', drag: 'قارن بين التخطيط الإنجليزي والعربي' }
+    en: { need: 'Please fill in your name, company, and a valid work email.', sending: 'Sending your request…', fail: 'Something went wrong and the request was not sent. Please try again, or email hello@3d-pi.com or call +20 122 210 8577.', preview: 'This is a design preview, so nothing was sent.', title: 'AUDITool | Internal Audit Management System', wa: 'Hello AUDITool team, I have an inquiry about AUDITool.', nav: 'Primary', lang: 'Language', menu: 'Menu', revs: 'Customer reviews', revh: 'What audit teams say about AUDITool.', first: 'Be the first to review AUDITool.', prev: 'Previous review', next: 'Next review', pause: 'Pause', play: 'Play', words: ['Press a star to start', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'], low: 'What should we improve?', high: 'What worked best for you?', rneed: 'Please choose a rating, write your review, and fill in your name, company, and a valid work email.', ragree: 'Please tick the box so we can publish your review.', drag: 'Compare the English and Arabic layouts' },
+    ar: { need: 'اكتب الاسم والشركة وبريد عمل صحيحًا.', sending: 'نرسل طلبك الآن…', fail: 'لم يُرسَل الطلب بسبب خطأ. حاول مرة أخرى، أو راسلنا على hello@3d-pi.com أو اتصل بنا على ‎+20 122 210 8577.', preview: 'هذه معاينة للتصميم، ولم يُرسَل أي طلب.', title: 'AUDITool | نظام إدارة المراجعة الداخلية', wa: 'مرحبًا فريق AUDITool، لديّ استفسار بخصوص AUDITool.', nav: 'التنقل الرئيسي', lang: 'اللغة', menu: 'القائمة', revs: 'آراء العملاء', revh: 'رأي فرق المراجعة في AUDITool.', first: 'كن أول من يكتب رأيه في AUDITool.', prev: 'الرأي السابق', next: 'الرأي التالي', pause: 'إيقاف مؤقت', play: 'تشغيل', words: ['اختر نجمة للبدء', 'ضعيف', 'مقبول', 'جيد', 'جيد جدًا', 'ممتاز'], low: 'ما الذي يحتاج إلى تحسين؟', high: 'ما أكثر ما أفادك؟', rneed: 'اختر التقييم، واكتب رأيك واسمك وشركتك وبريد عمل صحيحًا.', ragree: 'ضع علامة على الموافقة حتى نتمكن من نشر رأيك.', drag: 'قارن بين التخطيط الإنجليزي والعربي' }
   };
   var nodes = $$('[data-i]'), EN = {}, lang = 'en', scene = null;
   nodes.forEach(function (n) { if (!(n.dataset.i in EN)) EN[n.dataset.i] = n.innerHTML; });
 
   /* ---------- customer reviews: a turning wheel of cards, from reviews.js ---------- */
-  var REV = window.REVIEWS || [], wheel = $('#wheel'), cards = [], turn = 0, still = false, over = false, seen = false, STAR = $('.stars path').getAttribute('d');
+  var REAL = window.REVIEWS || [], REV = REAL.length ? REAL : window.REVIEW_PROMPTS || [], wheel = $('#wheel'), cards = [], turn = 0, still = false, over = false, seen = false, STAR = $('.stars path').getAttribute('d');
   function drawReviews(l) {
     var list = $('#quotes'); wheel.hidden = $('#v-head').hidden = !REV.length; $('.spin-ctl').hidden = REV.length < 2; list.textContent = '';
-    cards = REV.map(function (r) {
+    cards = (REV.length === 2 ? REV.concat(REV) : REV).map(function (r) {
       var add = function (tag, text, host) { var e = document.createElement(tag); e.textContent = text; host.appendChild(e); return e; }, t = function (f) { return r[f] ? r[f][l] || r[f].en || r[f].ar : ''; };
       var li = add('li', '', list), fig = add('figure', '', li), top = add('div', '', fig);
       if (r.stars) { var row = add('div', '', top); row.className = 'given'; row.setAttribute('role', 'img'); row.setAttribute('aria-label', r.stars + ' / 5'); for (var i = 1; i <= 5; i++) svg('path', { d: STAR, 'class': i <= r.stars ? 'on' : '' }, svg('svg', { viewBox: '0 0 24 24' }, row)); }
       add('p', t('quote'), add('blockquote', '', top));
-      var by = add('figcaption', '', fig); add('strong', t('name'), by); add('span', [t('role'), t('company')].filter(Boolean).join(l === 'ar' ? '، ' : ', '), by);
+      var by = add('figcaption', '', fig); add('strong', t('name'), by); var job = [t('role'), t('company')].filter(Boolean).join(l === 'ar' ? '، ' : ', '); if (job) add('span', job, by);
       if (r.note) add('small', t('note'), by);
       return li;
     });
-    var m = MSG[l]; wheel.setAttribute('aria-label', m.revs); $('#v-prev').setAttribute('aria-label', m.prev); $('#v-next').setAttribute('aria-label', m.next);
+    var m = MSG[l]; $('#v-head h2').textContent = m[REAL.length ? 'revh' : 'first']; wheel.setAttribute('aria-label', m.revs); $('#v-prev').setAttribute('aria-label', m.prev); $('#v-next').setAttribute('aria-label', m.next);
     hold(still); place();
   }
   function place() {
@@ -36,7 +36,7 @@
       var d = ((i - turn) % n + n) % n; if (d > n / 2) d -= n;
       c.style.setProperty('--d', d); c.style.setProperty('--a', Math.abs(d)); c.classList.toggle('now', d === 0); c.classList.toggle('far', Math.abs(d) > 1); c.inert = d !== 0; c.setAttribute('aria-hidden', String(d !== 0));
     });
-    if (n) $('#v-count').textContent = turn + 1 + ' / ' + n;
+    if (n) $('#v-count').textContent = turn % REV.length + 1 + ' / ' + REV.length;
   }
   function spin(k) { if (cards.length > 1) { turn = (turn + k + cards.length) % cards.length; place(); } }
   function hold(v) { still = v; wheel.classList.toggle('held', v); $('#v-hold').setAttribute('aria-label', MSG[lang][v ? 'play' : 'pause']); }

@@ -1,4 +1,4 @@
-/* Customer reviews. The wheel stays hidden while this list is empty; the review form always shows.
+/* Customer reviews. While this list is empty, the wheel shows REVIEW_PROMPTS instead.
    Reviews sent from the form arrive by email. Add one here only after checking that it is genuine.
    {
      stars:   5,                        the rating the customer gave, 1 to 5
@@ -9,3 +9,11 @@
      note:    { en: "…", ar: "…" }      optional, such as a founder's tie to the company
    } */
 window.REVIEWS = [];
+
+/* Two invitations, not reviews. They disappear as soon as REVIEWS has one entry. */
+window.REVIEW_PROMPTS = [
+  { quote: { en: 'Has AUDITool changed how your team follows up findings? Your review could be the first one here.', ar: 'هل تغيّرت متابعة الملاحظات في إدارتك بعد العمل على AUDITool؟ قد يكون رأيك أول رأي هنا.' },
+    name: { en: 'This space is for your review', ar: 'هذه المساحة لرأيك' } },
+  { quote: { en: 'Tell other audit teams what worked for you, and what we should improve.', ar: 'أخبر فرق المراجعة الأخرى بما أفادك، وبما يحتاج إلى تحسين.' },
+    name: { en: 'This space is for your review', ar: 'هذه المساحة لرأيك' } }
+];
