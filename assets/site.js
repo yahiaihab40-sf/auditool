@@ -71,7 +71,7 @@
   addEventListener('load', function () { measure(); onScroll(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); onScroll(); });
 
-  /* ---------- expertise dial: one tick a year ---------- */
+  /* ---------- founders: one tick a year around Ihab's portrait ---------- */
   var ticks = [], dial = $('#dial svg');
   for (var i = 0; i < 30; i++) { var a = i * 12 * Math.PI / 180, c = Math.sin(a), s = -Math.cos(a); ticks.push(svg('line', { x1: c * 88, y1: s * 88, x2: c * 104, y2: s * 104, 'class': 'on' }, dial)); }
   function runDial() {
@@ -96,7 +96,7 @@
     var watch = function (el, f) { new IntersectionObserver(function (es) { f(es[es.length - 1].isIntersecting); }).observe(el); };
     if (scene) watch(film, function (v) { scene.run(v); });
     watch($('#security'), function (v) { secOn = v; }); watch(mir, function (v) { mirOn = v; });
-    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); if (e.target.id === 'dial') runDial(); } }); }, { rootMargin: '0px 0px -10% 0px', threshold: .08 });
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); if (e.target.querySelector('#dial')) runDial(); } }); }, { rootMargin: '0px 0px -10% 0px', threshold: .08 });
     $$('.rv').forEach(function (el) { rio.observe(el); });
     var links = $$('#nav a'), sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); }); }, { rootMargin: '-45% 0px -50% 0px' });
     $$('main section[id]').forEach(function (s) { sio.observe(s); });
