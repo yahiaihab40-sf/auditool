@@ -13,9 +13,23 @@
   };
   var nodes = $$('[data-i]'), EN = {}, lang = 'en', scene = null;
   nodes.forEach(function (n) { if (!(n.dataset.i in EN)) EN[n.dataset.i] = n.innerHTML; });
+
+  /* ---------- customer reviews, from reviews.js ---------- */
+  var REV = window.REVIEWS || [];
+  function drawReviews(l) {
+    var list = $('#quotes'); $('#reviews').hidden = !REV.length; list.textContent = ''; list.dataset.n = Math.min(REV.length, 4);
+    REV.forEach(function (r) {
+      var add = function (tag, text, host) { var e = document.createElement(tag); e.textContent = text; host.appendChild(e); return e; }, t = function (f) { return r[f] ? r[f][l] || r[f].en || r[f].ar : ''; };
+      var fig = add('figure', '', add('li', '', list)); add('p', t('quote'), add('blockquote', '', fig));
+      var by = add('figcaption', '', fig); add('strong', t('name'), by); add('span', [t('role'), t('company')].filter(Boolean).join(l === 'ar' ? '، ' : ', '), by);
+      if (r.note) add('small', t('note'), by);
+    });
+  }
+  drawReviews('en');
   function applyLang(l) {
     lang = l; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
     nodes.forEach(function (n) { var k = n.dataset.i; n.innerHTML = l === 'ar' && AR[k] ? AR[k] : EN[k]; });
+    drawReviews(l);
     var m = MSG[l]; document.title = m.title;
     $('#nav').setAttribute('aria-label', m.nav); $('.lang').setAttribute('aria-label', m.lang); $('#menu').setAttribute('aria-label', m.menu); $('#mirror-x').setAttribute('aria-label', m.drag);
     $('.lang').dataset.on = l; $('#wa').href = 'https://wa.me/201222108577?text=' + encodeURIComponent(m.wa);

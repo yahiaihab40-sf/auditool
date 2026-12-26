@@ -187,6 +187,20 @@ html[dir="rtl"] .sector{padding:14px 14px 14px 24px}
 @media(max-width:1080px){.roles ul{grid-template-columns:1fr 1fr}.role b{margin-bottom:6px}}
 @media(max-width:620px){.roles ul{grid-template-columns:minmax(0,1fr)}.role{padding:26px 24px}.roles li+li .role::before{inset:0 24px auto;width:auto;height:1px}}
 
+/* reviews */
+#customers:has(+ #reviews:not([hidden])){padding-bottom:0}
+.quotes{display:grid;gap:20px;margin-top:48px}
+.quotes[data-n="2"]{grid-template-columns:1fr 1fr}.quotes[data-n="3"],.quotes[data-n="4"]{grid-template-columns:7fr 5fr}
+.quotes[data-n="3"] li:first-child{grid-row:span 2}.quotes li{display:flex}
+.quotes figure{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:32px;margin:0;padding:clamp(26px,2.8vw,40px);border-radius:28px;background:var(--sky)}
+.quotes blockquote{margin:0}.quotes blockquote p{font:600 19px/1.5 var(--body);text-wrap:pretty}
+.quotes li:first-child figure{background:var(--navy-2);color:#fff}
+.quotes li:first-child blockquote p{font:700 clamp(23px,2.3vw,32px)/1.32 var(--display);letter-spacing:-.015em}
+html[lang="ar"] .quotes li:first-child blockquote p{letter-spacing:0;line-height:1.6}
+.quotes figcaption strong{display:block;font:700 17px/1.4 var(--display)}.quotes figcaption :is(span,small){display:block;font-size:16px;color:var(--muted)}
+.quotes li:first-child figcaption :is(span,small){color:#D5E8F7}
+@media(max-width:900px){.quotes.quotes{grid-template-columns:minmax(0,1fr)}}
+
 /* about */
 .about{background:var(--sky)}
 .founders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px clamp(32px,4.5vw,72px);margin-top:56px}
