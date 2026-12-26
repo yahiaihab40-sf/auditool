@@ -8,24 +8,48 @@
 
   /* ---------- language ---------- */
   var MSG = {
-    en: { need: 'Please fill in your name, company, and a valid work email.', sending: 'Sending your request…', fail: 'Something went wrong and the request was not sent. Please try again, or email hello@3d-pi.com or call +20 122 210 8577.', preview: 'This is a design preview, so nothing was sent.', title: 'AUDITool | Internal Audit Management System', wa: 'Hello AUDITool team, I have an inquiry about AUDITool.', nav: 'Primary', lang: 'Language', menu: 'Menu', drag: 'Compare the English and Arabic layouts' },
-    ar: { need: 'اكتب الاسم والشركة وبريد عمل صحيحًا.', sending: 'نرسل طلبك الآن…', fail: 'لم يُرسَل الطلب بسبب خطأ. حاول مرة أخرى، أو راسلنا على hello@3d-pi.com أو اتصل بنا على ‎+20 122 210 8577.', preview: 'هذه معاينة للتصميم، ولم يُرسَل أي طلب.', title: 'AUDITool | نظام إدارة المراجعة الداخلية', wa: 'مرحبًا فريق AUDITool، لديّ استفسار بخصوص AUDITool.', nav: 'التنقل الرئيسي', lang: 'اللغة', menu: 'القائمة', drag: 'قارن بين التخطيط الإنجليزي والعربي' }
+    en: { need: 'Please fill in your name, company, and a valid work email.', sending: 'Sending your request…', fail: 'Something went wrong and the request was not sent. Please try again, or email hello@3d-pi.com or call +20 122 210 8577.', preview: 'This is a design preview, so nothing was sent.', title: 'AUDITool | Internal Audit Management System', wa: 'Hello AUDITool team, I have an inquiry about AUDITool.', nav: 'Primary', lang: 'Language', menu: 'Menu', revs: 'Customer reviews', prev: 'Previous review', next: 'Next review', pause: 'Pause', play: 'Play', rneed: 'Please choose a rating, write your review, and fill in your name, company, and a valid work email.', ragree: 'Please tick the box so we can publish your review.', drag: 'Compare the English and Arabic layouts' },
+    ar: { need: 'اكتب الاسم والشركة وبريد عمل صحيحًا.', sending: 'نرسل طلبك الآن…', fail: 'لم يُرسَل الطلب بسبب خطأ. حاول مرة أخرى، أو راسلنا على hello@3d-pi.com أو اتصل بنا على ‎+20 122 210 8577.', preview: 'هذه معاينة للتصميم، ولم يُرسَل أي طلب.', title: 'AUDITool | نظام إدارة المراجعة الداخلية', wa: 'مرحبًا فريق AUDITool، لديّ استفسار بخصوص AUDITool.', nav: 'التنقل الرئيسي', lang: 'اللغة', menu: 'القائمة', revs: 'آراء العملاء', prev: 'الرأي السابق', next: 'الرأي التالي', pause: 'إيقاف مؤقت', play: 'تشغيل', rneed: 'اختر التقييم، واكتب رأيك واسمك وشركتك وبريد عمل صحيحًا.', ragree: 'ضع علامة على الموافقة حتى نتمكن من نشر رأيك.', drag: 'قارن بين التخطيط الإنجليزي والعربي' }
   };
   var nodes = $$('[data-i]'), EN = {}, lang = 'en', scene = null;
   nodes.forEach(function (n) { if (!(n.dataset.i in EN)) EN[n.dataset.i] = n.innerHTML; });
 
-  /* ---------- customer reviews, from reviews.js ---------- */
-  var REV = window.REVIEWS || [];
+  /* ---------- customer reviews: a turning wheel of cards, from reviews.js ---------- */
+  var REV = window.REVIEWS || [], wheel = $('#wheel'), cards = [], turn = 0, still = false, over = false, seen = false, STAR = $('.stars path').getAttribute('d');
   function drawReviews(l) {
-    var list = $('#quotes'); $('#reviews').hidden = !REV.length; list.textContent = ''; list.dataset.n = Math.min(REV.length, 4);
-    REV.forEach(function (r) {
+    var list = $('#quotes'); wheel.hidden = $('#v-head').hidden = !REV.length; $('.spin-ctl').hidden = REV.length < 2; list.textContent = '';
+    cards = REV.map(function (r) {
       var add = function (tag, text, host) { var e = document.createElement(tag); e.textContent = text; host.appendChild(e); return e; }, t = function (f) { return r[f] ? r[f][l] || r[f].en || r[f].ar : ''; };
-      var fig = add('figure', '', add('li', '', list)); add('p', t('quote'), add('blockquote', '', fig));
+      var li = add('li', '', list), fig = add('figure', '', li), top = add('div', '', fig);
+      if (r.stars) { var row = add('div', '', top); row.className = 'given'; row.setAttribute('role', 'img'); row.setAttribute('aria-label', r.stars + ' / 5'); for (var i = 1; i <= 5; i++) svg('path', { d: STAR, 'class': i <= r.stars ? 'on' : '' }, svg('svg', { viewBox: '0 0 24 24' }, row)); }
+      add('p', t('quote'), add('blockquote', '', top));
       var by = add('figcaption', '', fig); add('strong', t('name'), by); add('span', [t('role'), t('company')].filter(Boolean).join(l === 'ar' ? '، ' : ', '), by);
       if (r.note) add('small', t('note'), by);
+      return li;
     });
+    var m = MSG[l]; wheel.setAttribute('aria-label', m.revs); $('#v-prev').setAttribute('aria-label', m.prev); $('#v-next').setAttribute('aria-label', m.next);
+    hold(still); place();
   }
+  function place() {
+    var n = cards.length;
+    cards.forEach(function (c, i) {
+      var d = ((i - turn) % n + n) % n; if (d > n / 2) d -= n;
+      c.style.setProperty('--d', d); c.style.setProperty('--a', Math.abs(d)); c.classList.toggle('now', d === 0); c.classList.toggle('far', Math.abs(d) > 1); c.inert = d !== 0; c.setAttribute('aria-hidden', String(d !== 0));
+    });
+    if (n) $('#v-count').textContent = turn + 1 + ' / ' + n;
+  }
+  function spin(k) { if (cards.length > 1) { turn = (turn + k + cards.length) % cards.length; place(); } }
+  function hold(v) { still = v; wheel.classList.toggle('held', v); $('#v-hold').setAttribute('aria-label', MSG[lang][v ? 'play' : 'pause']); }
+  $('#v-prev').addEventListener('click', function () { spin(-1); hold(true); }); $('#v-next').addEventListener('click', function () { spin(1); hold(true); });
+  $('#v-hold').addEventListener('click', function () { hold(!still); });
+  wheel.addEventListener('keydown', function (e) { var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (k) { e.preventDefault(); spin(root.dir === 'rtl' ? -k : k); hold(true); } });
+  wheel.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over = true; }); wheel.addEventListener('pointerleave', function () { over = false; });
+  var sx = null; wheel.addEventListener('touchstart', function (e) { sx = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  wheel.addEventListener('touchend', function (e) { if (!sx) return; var x = e.changedTouches[0].clientX - sx[0], y = e.changedTouches[0].clientY - sx[1]; sx = null; if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) { spin((x < 0 ? 1 : -1) * (root.dir === 'rtl' ? -1 : 1)); hold(true); } });
+  if (RM) still = true;
   drawReviews('en');
+  setInterval(function () { if (seen && !still && !over && !document.hidden && !wheel.contains(document.activeElement)) spin(1); }, 4500);
+
   function applyLang(l) {
     lang = l; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
     nodes.forEach(function (n) { var k = n.dataset.i; n.innerHTML = l === 'ar' && AR[k] ? AR[k] : EN[k]; });
@@ -34,7 +58,7 @@
     $('#nav').setAttribute('aria-label', m.nav); $('.lang').setAttribute('aria-label', m.lang); $('#menu').setAttribute('aria-label', m.menu); $('#mirror-x').setAttribute('aria-label', m.drag);
     $('.lang').dataset.on = l; $('#wa').href = 'https://wa.me/201222108577?text=' + encodeURIComponent(m.wa);
     $$('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
-    $('#status').textContent = '';
+    $('#status').textContent = $('#rstatus').textContent = '';
     if (scene) { scene.resize(); measure(); }
     try { localStorage.setItem('auditool-lang', l); } catch (e) {}
   }
@@ -109,7 +133,7 @@
   if ('IntersectionObserver' in window) {
     var watch = function (el, f) { new IntersectionObserver(function (es) { f(es[es.length - 1].isIntersecting); }).observe(el); };
     if (scene) watch(film, function (v) { scene.run(v); });
-    watch($('#security'), function (v) { secOn = v; }); watch(mir, function (v) { mirOn = v; });
+    watch($('#security'), function (v) { secOn = v; }); watch(wheel, function (v) { seen = v; }); watch(mir, function (v) { mirOn = v; });
     var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); if (e.target.querySelector('#dial')) runDial(); } }); }, { rootMargin: '0px 0px -10% 0px', threshold: .08 });
     $$('.rv').forEach(function (el) { rio.observe(el); });
     var links = $$('#nav a'), sio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); }); }, { rootMargin: '-45% 0px -50% 0px' });
@@ -139,6 +163,24 @@
       'Full name': v('name'), 'Job title': v('title'), 'Company': v('company'), 'Sector': v('sector'), 'Phone': v('phone'), 'Page language': lang }) })
       .then(function (r) { if (!r.ok) throw 0; })
       .then(function () { f.classList.add('sent'); st.textContent = ''; $('#done').hidden = false; $('#done').focus(); })
+      .catch(function () { btn.disabled = false; st.textContent = MSG[lang].fail; });
+  });
+
+  /* ---------- review form: arrives by email, and is added to reviews.js once checked ---------- */
+  $('#v-open').addEventListener('click', function () { var f = $('#rform'), v = f.hidden; f.hidden = !v; this.setAttribute('aria-expanded', String(v)); if (v) $('.stars input', f).focus({ preventScroll: true }); });
+  $('#rform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, v = function (n) { return f.elements[n].value.trim(); }, st = $('#rstatus'), btn = $('button[type=submit]', f);
+    if (!v('stars') || !v('review') || !v('name') || !v('company') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { st.textContent = MSG[lang].rneed; return; }
+    if (!f.elements.agree.checked) { st.textContent = MSG[lang].ragree; return; }
+    if (v('_honey')) return;
+    if (!LIVE) { st.textContent = MSG[lang].preview; return; }
+    btn.disabled = true; st.textContent = MSG[lang].sending;
+    fetch('https://formspree.io/f/mvkadldz', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({
+      _subject: 'AUDITool review: ' + v('stars') + '/5 from ' + v('company'), email: v('email'),
+      'Rating': v('stars') + ' / 5', 'Review': v('review'), 'Full name': v('name'), 'Job title': v('title'), 'Company': v('company'), 'Agreed to publish': 'Yes', 'Page language': lang }) })
+      .then(function (r) { if (!r.ok) throw 0; })
+      .then(function () { f.classList.add('sent'); st.textContent = ''; $('#rdone').hidden = false; $('#rdone').focus(); })
       .catch(function () { btn.disabled = false; st.textContent = MSG[lang].fail; });
   });
 
