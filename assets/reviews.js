@@ -8,7 +8,9 @@
      company: { en: "…", ar: "…" },
      note:    { en: "…", ar: "…" }      optional, such as a founder's tie to the company
    } */
-window.REVIEWS = [];
+window.REVIEWS = [
+  { stars: 5, quote: { en: 'Intuitive software helped my team' }, name: { en: 'Mohamed Saied' }, role: { en: 'Chief Audit officer' }, company: { en: 'Take 5' } }
+];
 
 /* Two invitations, not reviews. They disappear as soon as REVIEWS has one entry. */
 window.REVIEW_PROMPTS = [
