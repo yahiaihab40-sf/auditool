@@ -43,7 +43,7 @@
 </section>
 <section id="platform">
 <div class="step" id="intro"><div class="wrap"><div class="say wide"><h2 data-i="p_h">The full audit lifecycle, in one integrated system.</h2><p data-i="p_p">Six stages that usually live in disconnected spreadsheets, shared folders, and email threads. AUDITool runs them as one standardised, traceable workflow, mapped to the IIA's Global Internal Audit Standards (2024).</p></div></div></div>
-<ol>
+<ol role="list">
 <li class="step tall" id="stage-1"><div class="wrap"><article class="say"><h3 data-i="m1t">Risk-based audit planning</h3><p data-i="m1d">Build a risk-based annual audit plan, scope each engagement, and allocate resources across the audit universe.</p><span class=gias data-i="g1">GIAS · Standard 9.4</span></article></div></li>
 <li class="step tall" id="stage-2"><div class="wrap"><article class="say"><h3 data-i="m2t">Risk and control assessment</h3><p data-i="m2d">Assess inherent and residual risk, and evaluate control design and operating effectiveness, consistently across every engagement.</p><span class=gias data-i="g2">GIAS · Standard 13.2</span></article></div></li>
 <li class="step tall" id="stage-3"><div class="wrap"><article class="say"><h3 data-i="m3t">Audit execution and documentation</h3><p data-i="m3d">Execute audit programmes, draw samples, and analyse data. Every working paper and piece of evidence stays linked to its engagement, with a clear review trail.</p><span class=gias data-i="g3">GIAS · Principle 14</span></article></div></li>
@@ -83,7 +83,9 @@
 <div class="more" id="rmore" hidden>
 <div class="field long"><textarea id="r-text" name="review" rows="5" maxlength="600" placeholder=" " required></textarea><label for="r-text" data-i="v_r">Your review</label></div>
 <div class="field"><input id="r-name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="r-name" data-i="f1">Full name</label></div><div class="field"><input id="r-title" name="title" type="text" placeholder=" " autocomplete="organization-title"><label for="r-title" data-i="v_j">Job title (optional)</label></div><div class="field"><input id="r-company" name="company" type="text" placeholder=" " autocomplete="organization"><label for="r-company" data-i="v_c">Company (optional)</label></div><div class="field"><input id="r-email" name="email" type="email" placeholder=" " dir="ltr" autocomplete="email"><label for="r-email" data-i="v_e">Email (optional, never published)</label></div>
+<label class="agree"><input type="checkbox" name="privacy" required><span data-i="pv_ok">I have read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>. I agree that you may use these details to answer me, and store them with your form provider in the United States.</span></label>
 <label class="agree"><input type="checkbox" name="agree" required><span data-i="v_a">AUDITool may publish my review with my name, job title, and company.</span></label>
+<p class="req"><i aria-hidden="true">*</i> <span data-i="req">Required</span></p>
 <button class="btn lg" type="submit"><span data-i="v_go">Send review</span></button>
 <p class="status" id="rstatus" role="status"></p></div>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -103,7 +105,7 @@
 </ul>
 <div class="company rv"><div><b data-i="o_goal">Our goal</b><h3 data-i="o_h">One system that fits the work.</h3><p data-i="o_p">We give each specialist team a system built around how it works, in place of scattered spreadsheets, files, and emails. We build each product with someone who knows that work first-hand.</p></div>
 <div><b data-i="o_first">Our first product</b><h3><span dir="ltr">3D-Pi Fleet Manager</span></h3><p data-i="o_fleet">Software for running a fleet of 3D printers. Orders, filament stock, job costing, and team access sit in one place, from the first quote to shipping. AUDITool followed, for internal audit.</p></div>
-<ul class="legal"><li><b data-i="o_eg">Registered in Egypt</b><h3 class="arname" lang="ar" dir="rtl">تقنيات ثري&nbsp;دي&nbsp;باي للحلول الذكية</h3><dl><div><dt data-i="o_cr">Commercial register</dt><dd dir="ltr">308048</dd></div><div><dt data-i="o_tax">Tax number</dt><dd dir="ltr">774/281/111</dd></div></dl></li><li><b data-i="o_us">Registered in New Mexico, United States</b><h3><span dir="ltr">Teqniat <span style="white-space:nowrap">3D-Pi</span> Integrated Solutions LLC</span></h3></li></ul></div>
+<ul class="legal"><li><b data-i="o_eg">Registered in Egypt</b><h3 class="arname" lang="ar" dir="rtl">تقنيات ثري&nbsp;دي&nbsp;باي للحلول الذكية</h3><dl><div><dt data-i="o_cr">Commercial register</dt><dd dir="ltr">308048</dd></div><div><dt data-i="o_tin">Tax identification number</dt><dd dir="ltr">774/281/111</dd></div></dl></li><li><b data-i="o_us">Registered in New Mexico, United States</b><h3><span dir="ltr">Teqniat <span style="white-space:nowrap">3D-Pi</span> Integrated Solutions LLC</span></h3></li></ul></div>
 </div></section>
 
 <section class="band secure" id="security"><div class="wrap">
@@ -123,6 +125,8 @@
 <a class="btn wa" id="wa" href="https://wa.me/201222108577?text=Hello%20AUDITool%20team%2C%20I%20have%20an%20inquiry%20about%20AUDITool." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-i="wa">Chat on WhatsApp</span></a></div>
 <form class="rv" id="form" style="--d:.1s" novalidate>
 <div class="field"><input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="f-name" data-i="f1">Full name</label></div><div class="field"><input id="f-title" name="title" type="text" placeholder=" " autocomplete="organization-title"><label for="f-title" data-i="f2">Job title</label></div><div class="field"><input id="f-company" name="company" type="text" placeholder=" " autocomplete="organization" required><label for="f-company" data-i="f3">Company</label></div><div class="field"><input id="f-sector" name="sector" type="text" placeholder=" " ><label for="f-sector" data-i="f4">Sector</label></div><div class="field"><input id="f-email" name="email" type="email" placeholder=" " dir="ltr" autocomplete="email" required><label for="f-email" data-i="f5">Work email</label></div><div class="field"><input id="f-phone" name="phone" type="tel" placeholder=" " dir="ltr" autocomplete="tel"><label for="f-phone" data-i="f6">Phone</label></div>
+<label class="agree"><input type="checkbox" name="privacy" required><span data-i="pv_ok">I have read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>. I agree that you may use these details to answer me, and store them with your form provider in the United States.</span></label>
+<p class="req"><i aria-hidden="true">*</i> <span data-i="req">Required</span></p>
 <button class="btn lg" type="submit"><span data-i="cta">Book a demo</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <p class="next" data-i="next">We reply within one business day to arrange a time that suits your team.</p>
 <p class="status" id="status" role="status"></p>
@@ -132,9 +136,11 @@
 </main>
 
 <footer><div class="wrap">
-<div class="mark"><svg aria-hidden="true" viewBox="-55.637 -63.574 120.369 120.369"><g fill="none" stroke="#0B2A4A" stroke-width="4.5" stroke-miterlimit="10"><path d="M13.093 -35.407 A37.75 37.750 0 1 0 36.581 -9.320 L-4.458 4.014 Z"/><path d="M7.803 -7.026 L24.496 -44.529 A37.75 37.750 0 0 1 46.845 -19.708 Z"/></g></svg><span data-i="foot">AUDITool is a product of 3D-Pi Integrated Solutions LLC.</span></div><span dir="ltr">© 2026 3D-Pi Integrated Solutions LLC</span>
+<div class="mark"><svg aria-hidden="true" viewBox="-55.637 -63.574 120.369 120.369"><g fill="none" stroke="#0B2A4A" stroke-width="4.5" stroke-miterlimit="10"><path d="M13.093 -35.407 A37.75 37.750 0 1 0 36.581 -9.320 L-4.458 4.014 Z"/><path d="M7.803 -7.026 L24.496 -44.529 A37.75 37.750 0 0 1 46.845 -19.708 Z"/></g></svg><span data-i="foot">AUDITool is a product of Teqniat <span style="white-space:nowrap">3D-Pi</span> Integrated Solutions LLC.</span></div>
+<ul class="reg"><li lang="ar" dir="rtl">تقنيات ثري&nbsp;دي&nbsp;باي للحلول الذكية</li><li><span data-i="o_cr">Commercial register</span> <b dir="ltr">308048</b></li><li><span data-i="o_tin">Tax identification number</span> <b dir="ltr">774/281/111</b></li></ul>
+<div class="base"><span dir="ltr">© 2026 Teqniat 3D-Pi Integrated Solutions LLC</span><a class="link" href="privacy.html" data-i="pv">Privacy notice</a>
 <a class="top" href="#top"><span data-i="totop">Back to top</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
-</div></footer>
+</div></div></footer>
 <div class="dock" id="dock"><a class="btn" href="#demo"><span data-i="cta">Book a demo</span></a></div>
 <script src="assets/ar.js"></script>
 <script src="assets/reviews.js"></script>

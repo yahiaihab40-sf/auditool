@@ -8,8 +8,8 @@
 
   /* ---------- language ---------- */
   var MSG = {
-    en: { need: 'Please fill in your name, company, and a valid work email.', sending: 'Sending your request…', fail: 'Something went wrong and the request was not sent. Please try again, or email hello@3d-pi.com or call +20 122 210 8577.', preview: 'This is a design preview, so nothing was sent.', title: 'AUDITool | Internal Audit Management System', wa: 'Hello AUDITool team, I have an inquiry about AUDITool.', nav: 'Primary', lang: 'Language', menu: 'Menu', revs: 'Customer reviews', revh: 'What audit teams say about AUDITool.', first: 'Be the first to review AUDITool.', prev: 'Previous review', next: 'Next review', pause: 'Pause', play: 'Play', words: ['Press a star to start', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'], low: 'What should we improve?', high: 'What worked best for you?', rneed: 'Please choose a rating, write your review, and fill in your name.', rmail: 'Please correct the email address, or leave it empty.', ragree: 'Please tick the box so we can publish your review.', drag: 'Compare the English and Arabic layouts' },
-    ar: { need: 'اكتب الاسم والشركة وبريد عمل صحيحًا.', sending: 'نرسل طلبك الآن…', fail: 'لم يُرسَل الطلب بسبب خطأ. حاول مرة أخرى، أو راسلنا على hello@3d-pi.com أو اتصل بنا على ‎+20 122 210 8577.', preview: 'هذه معاينة للتصميم، ولم يُرسَل أي طلب.', title: 'AUDITool | نظام إدارة المراجعة الداخلية', wa: 'مرحبًا فريق AUDITool، لديّ استفسار بخصوص AUDITool.', nav: 'التنقل الرئيسي', lang: 'اللغة', menu: 'القائمة', revs: 'آراء العملاء', revh: 'رأي فرق المراجعة في AUDITool.', first: 'كن أول من يكتب رأيه في AUDITool.', prev: 'الرأي السابق', next: 'الرأي التالي', pause: 'إيقاف مؤقت', play: 'تشغيل', words: ['اختر نجمة للبدء', 'ضعيف', 'مقبول', 'جيد', 'جيد جدًا', 'ممتاز'], low: 'ما الذي يحتاج إلى تحسين؟', high: 'ما أكثر ما أفادك؟', rneed: 'اختر التقييم، واكتب رأيك واسمك.', rmail: 'صحّح البريد الإلكتروني أو اتركه فارغًا.', ragree: 'ضع علامة على الموافقة حتى نتمكن من نشر رأيك.', drag: 'قارن بين التخطيط الإنجليزي والعربي' }
+    en: { need: 'Please fill in your name, company, and a valid work email, and accept the privacy notice.', sending: 'Sending your request…', fail: 'Something went wrong and the request was not sent. Please try again, or email hello@3d-pi.com or call +20 122 210 8577.', preview: 'This is a design preview, so nothing was sent.', title: 'AUDITool | Internal Audit Management System', wa: 'Hello AUDITool team, I have an inquiry about AUDITool.', nav: 'Primary', lang: 'Language', menu: 'Menu', revs: 'Customer reviews', revh: 'What audit teams say about AUDITool.', first: 'Be the first to review AUDITool.', prev: 'Previous review', next: 'Next review', pause: 'Pause', play: 'Play', words: ['Press a star to start', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'], low: 'What should we improve?', high: 'What worked best for you?', rneed: 'Please choose a rating, write your review, and fill in your name.', rmail: 'Please correct the email address, or leave it empty.', ragree: 'Please tick both boxes so we can receive and publish your review.', drag: 'Compare the English and Arabic layouts' },
+    ar: { need: 'اكتب الاسم والشركة وبريد عمل صحيحًا، ووافق على إشعار الخصوصية.', sending: 'نرسل طلبك الآن…', fail: 'لم يُرسَل الطلب بسبب خطأ. حاول مرة أخرى، أو راسلنا على hello@3d-pi.com أو اتصل بنا على ‎+20 122 210 8577.', preview: 'هذه معاينة للتصميم، ولم يُرسَل أي طلب.', title: 'AUDITool | نظام إدارة المراجعة الداخلية', wa: 'مرحبًا فريق AUDITool، لديّ استفسار بخصوص AUDITool.', nav: 'التنقل الرئيسي', lang: 'اللغة', menu: 'القائمة', revs: 'آراء العملاء', revh: 'رأي فرق المراجعة في AUDITool.', first: 'كن أول من يكتب رأيه في AUDITool.', prev: 'الرأي السابق', next: 'الرأي التالي', pause: 'إيقاف مؤقت', play: 'تشغيل', words: ['اختر نجمة للبدء', 'ضعيف', 'مقبول', 'جيد', 'جيد جدًا', 'ممتاز'], low: 'ما الذي يحتاج إلى تحسين؟', high: 'ما أكثر ما أفادك؟', rneed: 'اختر التقييم، واكتب رأيك واسمك.', rmail: 'صحّح البريد الإلكتروني أو اتركه فارغًا.', ragree: 'ضع علامة على خانتي الموافقة حتى نستلم رأيك وننشره.', drag: 'قارن بين التخطيط الإنجليزي والعربي' }
   };
   var nodes = $$('[data-i]'), EN = {}, lang = 'en', scene = null;
   nodes.forEach(function (n) { if (!(n.dataset.i in EN)) EN[n.dataset.i] = n.innerHTML; });
@@ -77,10 +77,14 @@
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && head.classList.contains('open')) { setMenu(false); menu.focus(); } });
 
   /* ---------- 3D film: scroll position becomes one number, 0 to 8 ---------- */
-  var film = $('#film'), says = $$('.say'), stops = [$('#hero'), $('#intro')].concat($$('.film ol .step'), [$('#fin')]), pos = [], rail = $$('#rail a'), vh = innerHeight, heroB = 500;
+  var film = $('#film'), says = $$('.say'), stops = [$('#hero'), $('#intro')].concat($$('.film ol .step'), [$('#fin')]), pos = [], rail = $$('#rail a'), heroRows = $$('#hero>.wrap'), vh = innerHeight, hang = 0, heroB = 500;
   function measure() {
     vh = innerHeight; heroB = $('.hero-copy').offsetHeight + 100;
-    pos = stops.map(function (e, i) { var r = e.getBoundingClientRect(), t = r.top + scrollY; return i ? t + r.height / 2 : t + vh / 2; });
+    /* each caption pins where its row meets --hang; the model holds a little longer, then turns as the next caption arrives */
+    var small = innerWidth < 860; hang = small ? (innerWidth > 560 ? vh * .74 : vh - 84) : vh / 2;
+    says.forEach(function (e) { e.style.setProperty('--h', e.offsetHeight + 'px'); });
+    var tops = stops.map(function (e) { return e.getBoundingClientRect().top + scrollY; }), row = tops[3] - tops[2];
+    pos = tops.map(function (t, i) { return i ? t - hang + says[i - 1].offsetHeight * (small ? 1 : .5) + vh / 2 + row * (i > 1 || small ? .25 : -.25) : t + vh / 2; });
   }
   function where() {
     var y = scrollY + vh / 2; if (y <= pos[0]) return 0;
@@ -92,7 +96,7 @@
     rail.forEach(function (a, i) { a.style.setProperty('--f', Math.max(0, Math.min(1, s - 1.5 - i)).toFixed(3)); a.classList.toggle('on', Math.round(s) === i + 2); });
   }
   if (window.THREE && window.AuditScene) scene = AuditScene($('#stage3d'), { reduced: RM, small: innerWidth < 860, rtl: function () { return root.dir === 'rtl'; }, labels: $$('.lb'), heroBottom: function () { return heroB; }, onframe: onframe });
-  if (!scene) root.classList.add('nogl');
+  root.classList.add(scene ? 'deck' : 'nogl');
 
   var tick = false;
   function onScroll() {
@@ -100,9 +104,23 @@
     var y = scrollY; $('#dock').classList.toggle('on', y > vh * .8 && $('#demo').getBoundingClientRect().top > vh * .7);
     if (!scene) return;
     scene.to(where());
-    if (!RM && y < film.offsetHeight) says.forEach(function (e) {
-      var r = e.getBoundingClientRect(), c = r.top + r.height / 2, far = innerWidth < 860 ? (c < vh * .5 ? (vh * .5 - c) / (vh * .3) : 0) : Math.abs(c - vh / 2) / (vh * .25);
-      e.style.setProperty('--o', Math.max(0, Math.min(1, 1.55 - far)).toFixed(2));
+    if (y < film.offsetHeight) captions();
+  }
+  /* one caption leaves only as the next one reaches it, so the story never shows an empty screen */
+  function captions() {
+    var small = innerWidth < 860;
+    /* on wide screens the pie crosses to the other side, so the first screen clears out of its way */
+    [2.4, 1.2].forEach(function (k, i) { heroRows[i].style.opacity = small || RM ? '' : Math.max(0, Math.min(1, k - scrollY / (vh * .25))).toFixed(2); });
+    var box = says.map(function (e) { return e.getBoundingClientRect(); });
+    says.forEach(function (e, i) {
+      var next = box[i + 1], prev = box[i - 1], o = 1;
+      if (small) { if (next) o = (next.bottom - hang) / 90; }
+      else {
+        if (prev) o = 1 - (box[i].top - prev.bottom) / (vh * .24);
+        if (next) o = (next.top + next.bottom) / 2 <= hang + 1 ? 0 : Math.min(o, (next.top - box[i].bottom) / (vh * .14) + .04);
+      }
+      if (RM) o = o > .5 ? 1 : 0;
+      e.style.setProperty('--o', Math.max(0, Math.min(1, o)).toFixed(2));
     });
   }
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -150,18 +168,29 @@
     });
   }
 
+  /* ---------- both forms: mark what is missing and go to the first one ---------- */
+  var NOTICE = '2026-12-26'; /* the date shown on privacy.html; change both together */
+  var MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  function wrong(el) { return el.type === 'checkbox' ? el.required && !el.checked : el.name === 'email' ? (el.required || el.value.trim()) && !MAIL.test(el.value.trim()) : el.required && !el.value.trim(); }
+  function check(f) {
+    var bad = $$('input:not([type=radio]),textarea', f).filter(function (el) { var w = wrong(el); if (w) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); return w; });
+    if (bad[0]) { bad[0].focus({ preventScroll: true }); bad[0].scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); }
+    return !bad.length;
+  }
+  $$('#form,#rform').forEach(function (f) { f.addEventListener('input', function (e) { if (e.target.hasAttribute('aria-invalid') && !wrong(e.target)) e.target.removeAttribute('aria-invalid'); }); });
+
   /* ---------- demo form: sends only from the real site ---------- */
   var LIVE = /(^|\.)auditool\.software$|^yahiaihab40-sf\.github\.io$/.test(location.hostname);
   $('#form').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target, v = function (n) { return f.elements[n].value.trim(); }, st = $('#status'), btn = $('button[type=submit]', f);
-    if (!v('name') || !v('company') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { st.textContent = MSG[lang].need; return; }
+    if (!check(f)) { st.textContent = MSG[lang].need; return; }
     if (v('_honey')) return;
     if (!LIVE) { st.textContent = MSG[lang].preview; return; }
     btn.disabled = true; st.textContent = MSG[lang].sending;
     fetch('https://formspree.io/f/mvkadldz', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({
       _subject: 'AUDITool demo request: ' + v('company'), email: v('email'),
-      'Full name': v('name'), 'Job title': v('title'), 'Company': v('company'), 'Sector': v('sector'), 'Phone': v('phone'), 'Page language': lang }) })
+      'Full name': v('name'), 'Job title': v('title'), 'Company': v('company'), 'Sector': v('sector'), 'Phone': v('phone'), 'Accepted privacy notice': 'Yes, version ' + NOTICE, 'Page language': lang }) })
       .then(function (r) { if (!r.ok) throw 0; })
       .then(function () { f.classList.add('sent'); st.textContent = ''; $('#done').hidden = false; $('#done').focus(); })
       .catch(function () { btn.disabled = false; st.textContent = MSG[lang].fail; });
@@ -180,20 +209,21 @@
     el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') rated(i + 1); });
     el.addEventListener('pointerleave', function () { rated(); });
   });
-  $('.stars').addEventListener('change', function () { openForm(); rated(); });
+  $('.stars').addEventListener('change', function () { openForm(); rated(); $('.stars').classList.remove('bad'); });
   rform.classList.add('beckon'); rated();
   $('#rform').addEventListener('submit', function (e) {
     e.preventDefault(); if (more.hidden) { openForm(); return; }
-    var f = e.target, v = function (n) { return f.elements[n].value.trim(); }, st = $('#rstatus'), btn = $('button[type=submit]', f);
+    var f = e.target, v = function (n) { return f.elements[n].value.trim(); }, st = $('#rstatus'), btn = $('button[type=submit]', f), ok = check(f);
+    $('.stars').classList.toggle('bad', !v('stars'));
     if (!v('stars') || !v('review') || !v('name')) { st.textContent = MSG[lang].rneed; return; }
-    if (v('email') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { st.textContent = MSG[lang].rmail; return; }
-    if (!f.elements.agree.checked) { st.textContent = MSG[lang].ragree; return; }
+    if (v('email') && !MAIL.test(v('email'))) { st.textContent = MSG[lang].rmail; return; }
+    if (!ok) { st.textContent = MSG[lang].ragree; return; }
     if (v('_honey')) return;
     if (!LIVE) { st.textContent = MSG[lang].preview; return; }
     btn.disabled = true; st.textContent = MSG[lang].sending;
     fetch('https://formspree.io/f/mvkadldz', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({
       _subject: 'AUDITool review: ' + v('stars') + '/5 from ' + (v('company') || v('name')), email: v('email') || undefined,
-      'Rating': v('stars') + ' / 5', 'Review': v('review'), 'Full name': v('name'), 'Job title': v('title'), 'Company': v('company'), 'Agreed to publish': 'Yes', 'Page language': lang }) })
+      'Rating': v('stars') + ' / 5', 'Review': v('review'), 'Full name': v('name'), 'Job title': v('title'), 'Company': v('company'), 'Agreed to publish': 'Yes', 'Accepted privacy notice': 'Yes, version ' + NOTICE, 'Page language': lang }) })
       .then(function (r) { if (!r.ok) throw 0; })
       .then(function () { f.classList.add('sent'); st.textContent = ''; $('#rdone').hidden = false; $('#rdone').focus(); })
       .catch(function () { btn.disabled = false; st.textContent = MSG[lang].fail; });
