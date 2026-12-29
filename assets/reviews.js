@@ -9,7 +9,8 @@
      note:    { en: "…", ar: "…" }      optional, such as a founder's tie to the company
    } */
 window.REVIEWS = [
-  { stars: 5, quote: { en: 'Intuitive software helped my team' }, name: { en: 'Mohamed Saied' }, role: { en: 'Chief Audit officer' }, company: { en: 'Take 5' } }
+  { stars: 5, quote: { en: 'Intuitive software helped my team' }, name: { en: 'Mohamed Saied' }, role: { en: 'Chief Audit officer' }, company: { en: 'Take 5' } },
+  { stars: 5, quote: { en: 'A comprehensive tool, that covers every aspect of an audit engagement, with a user friendly interface. Perfectly crafted indeed.' }, name: { en: 'Wessam Al Assal' }, role: { en: 'CAO' } }
 ];
 
 /* Two invitations, not reviews. They disappear as soon as REVIEWS has one entry. */
