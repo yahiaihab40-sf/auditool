@@ -177,7 +177,8 @@ html[dir="rtl"] .sector{padding:14px 14px 14px 24px}
 /* customers: sits between the hero and the stages, over the pinned 3D scene, so it needs its own background */
 #customers{position:relative;background:#fff;pointer-events:auto;padding-block:clamp(64px,7vw,104px)}
 .lead-client{display:flex;align-items:center;justify-content:space-between;gap:32px 56px;margin-top:44px;padding:clamp(28px,4vw,56px);border-radius:28px;background:var(--navy-2);color:#fff}
-.lead-client h3{font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.035em}.lead-client p{margin-top:14px;font-size:clamp(17px,1.5vw,20px);color:#D5E8F7}
+.lead-client img{flex:none;width:clamp(170px,17vw,232px);height:auto;padding:22px;border-radius:22px;background:#fff}.lead-client img+div{flex:1}
+.lead-client h3{font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.035em}.lead-client p{margin-top:14px;font-size:clamp(17px,1.5vw,20px);color:#D5E8F7}
 .lead-client ul{display:grid;gap:22px;flex:none}.lead-client li{padding-inline-start:22px;border-inline-start:2px solid var(--blue)}
 .lead-client strong{display:block;font:700 19px/1.35 var(--display)}.lead-client span{color:#D5E8F7;font-size:16px}
 @media(max-width:760px){.lead-client{flex-direction:column;align-items:flex-start}}
