@@ -80,11 +80,16 @@
   var film = $('#film'), says = $$('.say'), stops = [$('#hero'), $('#intro')].concat($$('.film ol .step'), [$('#fin')]), pos = [], rail = $$('#rail a'), vh = innerHeight, heroB = 500;
   function measure() {
     vh = innerHeight; heroB = $('.hero-copy').offsetHeight + 100;
-    pos = stops.map(function (e, i) { var r = e.getBoundingClientRect(), t = r.top + scrollY; return i ? t + r.height / 2 : t + vh / 2; });
+    /* each stop is [start, end]: a stage's text sticks between the two, so the scene waits there as well */
+    pos = stops.map(function (e, i) {
+      var r = e.getBoundingClientRect(), t = r.top + scrollY, w = e.classList.contains('tall') && e.firstElementChild;
+      if (!w) { t += i ? r.height / 2 : vh / 2; return [t, t]; }
+      t += vh / 2 - (parseFloat(getComputedStyle(w).top) || 0); return [t, t + r.height - w.offsetHeight];
+    });
   }
   function where() {
-    var y = scrollY + vh / 2; if (y <= pos[0]) return 0;
-    for (var i = 0; i < pos.length - 1; i++) if (y < pos[i + 1]) return i + (y - pos[i]) / (pos[i + 1] - pos[i]);
+    var y = scrollY + vh / 2; if (y <= pos[0][1]) return 0;
+    for (var i = 0; i < pos.length - 1; i++) { if (y < pos[i + 1][0]) return i + (y - pos[i][1]) / (pos[i + 1][0] - pos[i][1]); if (y <= pos[i + 1][1]) return i + 1; }
     return pos.length - 1;
   }
   function onframe(s) {

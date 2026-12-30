@@ -104,8 +104,11 @@ html[dir="rtl"] .rail a::before{background-position:100% 0,0 0}
 .facts li{padding:20px 24px 26px 0}html[dir="rtl"] .facts li{padding:20px 0 26px 24px}
 .facts strong{display:block;font-family:var(--display);font-size:17px;line-height:1.35}.facts span{font-size:15px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
 .step{min-height:92vh;display:flex;align-items:center}
-.step.tall{min-height:90vh}
 .step .wrap{display:flex;justify-content:flex-end}
+/* each stage's text stops in the middle of the screen for --hold of scrolling, then moves on. site.js holds the 3D scene over the same distance */
+.film{--hold:32vh}.nogl .film{--hold:0px}
+.step.tall{min-height:calc(90vh + var(--hold));align-items:flex-start;scroll-margin-top:calc(5vh - 84px - var(--hold)/2)}
+.step.tall .wrap{position:sticky;top:5vh;min-height:90vh;align-items:center}
 .say{width:min(100%,470px);display:flex;flex-direction:column;gap:18px;opacity:var(--o,1)}
 .say.wide{width:min(100%,600px)}
 .say h3{font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.025em}
@@ -121,7 +124,9 @@ html[dir="rtl"] .say .gias{background-position:100% 50%}
   .hero>.wrap:first-child{flex:none;display:block;padding-block:24px 0;min-height:calc(100svh - 76px)}
   .hero-copy{gap:16px}.actions{gap:8px 18px}.hero .btn.lg{padding-inline:20px;min-height:52px;font-size:16px}h1{font-size:clamp(34px,9.6vw,52px)}.hero .lead{font-size:16px;line-height:1.5}
   .facts{grid-template-columns:1fr 1fr;gap:18px 20px;border:0;padding:22px;border-radius:20px;background:#fff}.facts li,html[dir="rtl"] .facts li{padding:0}.facts strong{font-size:16px}.facts span{font-size:14px}
-  .step,.step.tall{min-height:100svh;align-items:flex-end;padding-bottom:88px}
+  .step{min-height:100svh;align-items:flex-end;padding-bottom:88px}
+  .step.tall{min-height:calc(100svh + var(--hold));padding-bottom:0;scroll-margin-top:calc(-84px - var(--hold)/2)}
+  .step.tall .wrap{top:0;min-height:100svh;align-items:flex-end;padding-bottom:88px}
   .say,.say.wide{width:100%;gap:10px;padding:22px;border-radius:20px;background:rgba(255,255,255,.96);box-shadow:0 30px 60px -40px rgba(11,42,74,.6)}
   .say h2{font-size:28px}.say h3{font-size:24px}.say p{font-size:16px;line-height:1.5}
   .pin .halo{background:radial-gradient(40% 40% at 50% 34%,rgba(255,255,255,.8),rgba(255,255,255,0));transform:none!important}
@@ -317,5 +322,5 @@ footer .mark{display:flex;align-items:center;gap:14px}footer .mark svg{width:34p
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}.done-ico svg{stroke-dashoffset:0}.say{opacity:1}
+  .film{--hold:0px}.js .rv{opacity:1;transform:none}.done-ico svg{stroke-dashoffset:0}.say{opacity:1}
 }
