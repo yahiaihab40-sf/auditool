@@ -174,8 +174,14 @@ html[dir="rtl"] .sector{padding:14px 14px 14px 24px}
 @media(max-width:1080px){.sectors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.sectors{gap:10px}.sector,html[dir="rtl"] .sector{flex-direction:column;align-items:flex-start;gap:14px;padding:16px;border-radius:22px}.sector h3{font-size:16px}.ico{width:44px;height:44px}}
 
-/* customers */
-.ribbon{direction:ltr;overflow:hidden;margin-top:48px;padding-block:12px}
+/* customers: sits between the hero and the stages, over the pinned 3D scene, so it needs its own background */
+#customers{position:relative;background:#fff;pointer-events:auto;padding-block:clamp(64px,7vw,104px)}
+.lead-client{display:flex;align-items:center;justify-content:space-between;gap:32px 56px;margin-top:44px;padding:clamp(28px,4vw,56px);border-radius:28px;background:var(--navy-2);color:#fff}
+.lead-client h3{font-size:clamp(44px,6.4vw,88px);line-height:1;letter-spacing:-.035em}.lead-client p{margin-top:14px;font-size:clamp(17px,1.5vw,20px);color:#D5E8F7}
+.lead-client ul{display:grid;gap:22px;flex:none}.lead-client li{padding-inline-start:22px;border-inline-start:2px solid var(--blue)}
+.lead-client strong{display:block;font:700 19px/1.35 var(--display)}.lead-client span{color:#D5E8F7;font-size:16px}
+@media(max-width:760px){.lead-client{flex-direction:column;align-items:flex-start}}
+.ribbon{direction:ltr;overflow:hidden;margin-top:20px;padding-block:12px}
 .ribbon-track{display:flex;width:max-content;animation:tick 44s linear infinite}.ribbon:hover .ribbon-track{animation-play-state:paused}
 @keyframes tick{to{transform:translateX(-50%)}}
 .ribbon-group{display:flex;gap:20px;padding-inline-end:20px}
@@ -193,19 +199,22 @@ html[dir="rtl"] .sector{padding:14px 14px 14px 24px}
 @media(max-width:620px){.roles ul{grid-template-columns:minmax(0,1fr)}.role{padding:26px 24px}.roles li+li .role::before{inset:0 24px auto;width:auto;height:1px}}
 
 /* reviews: cards sit on a wheel, --d is the distance from the front */
-#customers{padding-bottom:0}
 .reviews{overflow:hidden}[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .wheel{margin-top:48px;perspective:1500px;outline-offset:8px}
 .wheel ul{display:grid;justify-items:center;transform-style:preserve-3d}
-.wheel li{--s:1;grid-area:1/1;display:flex;width:min(100%,620px);transform:translateX(calc(var(--d)*var(--s)*74%)) translateZ(calc(var(--a)*-240px)) rotateY(calc(var(--d)*var(--s)*-34deg));transition:transform .9s var(--ease),opacity .6s}
-html[dir="rtl"] .wheel li{--s:-1}.wheel li.now{z-index:1}.wheel li.far{opacity:0}
-.wheel figure{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:340px;margin:0;padding:clamp(26px,3vw,44px);border-radius:28px;background:var(--sky);transition:background .6s,color .6s}
-.wheel .now figure{background:var(--navy-2);color:#fff}
-.wheel blockquote{margin:0}.wheel blockquote p{font:700 clamp(20px,1.9vw,26px)/1.4 var(--display);letter-spacing:-.012em;text-wrap:pretty}html[lang="ar"] .wheel blockquote p{letter-spacing:0;line-height:1.65}
-.given{display:flex;gap:4px;margin-bottom:20px}.given svg{width:24px;height:24px}.given path{fill:none;stroke:var(--mid);stroke-width:1.5}.given .on{fill:var(--mid)}
-.now .given path{stroke:var(--blue)}.now .given .on{fill:var(--blue)}
-.wheel strong{display:block;font:700 17px/1.4 var(--display)}.wheel figcaption :is(span,small){display:block;font-size:16px;color:var(--muted)}.now figcaption :is(span,small){color:#D5E8F7!important}
+.wheel li{--s:1;grid-area:1/1;align-self:center;display:flex;width:min(100%,760px);transform:translateX(calc(var(--d)*var(--s)*70%)) translateZ(calc(var(--a)*-260px)) rotateY(calc(var(--d)*var(--s)*-30deg));transition:transform .9s var(--ease),opacity .6s}
+html[dir="rtl"] .wheel li{--s:-1}.wheel li.now{z-index:1}.wheel li:not(.now){opacity:.55}.wheel li.far{opacity:0}
+.wheel figure{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:360px;margin:0;padding:clamp(26px,3.4vw,48px);border-radius:28px;background:var(--sky);transition:background .6s,box-shadow .6s}
+.wheel .now figure{background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 50px 80px -50px rgba(11,42,74,.55)}
+/* the quote's size follows its length, set in site.js, so short and long reviews fill the same card */
+.wheel blockquote{margin:0}.wheel blockquote p{font:600 clamp(19px,1.75vw,24px)/1.45 var(--display);letter-spacing:-.012em;text-wrap:pretty}
+html[dir="rtl"] .wheel blockquote p{text-align:right}
+.wheel .short blockquote p{font-size:clamp(30px,3.6vw,48px);font-weight:700;line-height:1.18;letter-spacing:-.025em}.wheel .long blockquote p{font-size:clamp(16px,1.4vw,19px);line-height:1.55}
+.given{display:flex;gap:4px;margin-bottom:22px}.given svg{width:24px;height:24px}.given path{fill:none;stroke:var(--mid);stroke-width:1.5}.given .on{fill:var(--mid)}
+.wheel figcaption{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;padding-top:22px;border-top:1px solid var(--line)}
+.wheel .face-i{grid-row:span 3;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--navy-2);color:#fff;font:700 17px/1 var(--display)}
+.wheel strong{font:700 18px/1.4 var(--display)}.wheel figcaption :is(span,small){grid-column:2;font-size:16px;line-height:1.45;color:var(--muted)}
 .spin-ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px}.spin-ctl span{min-width:3.4em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
 .spin-ctl button{width:48px;height:48px;display:grid;place-items:center;border:1px solid #9DB6CB;border-radius:50%;background:#fff;color:var(--navy-2);cursor:pointer;transition:background .25s,color .25s}.spin-ctl button:hover{background:var(--navy-2);color:#fff}
 .spin-ctl svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}html[dir="rtl"] :is(#v-prev,#v-next) svg{transform:scaleX(-1)}
@@ -228,7 +237,7 @@ html[dir="rtl"] .wheel li{--s:-1}.wheel li.now{z-index:1}.wheel li.far{opacity:0
 .field textarea{display:block;width:100%;min-height:150px;padding:28px 15px 12px;border:1px solid #9DB6CB;border-radius:12px;background:#fff;color:var(--navy);font:400 17px/1.5 var(--body);resize:vertical}
 .field textarea:focus{outline:0;border-color:var(--navy-2);box-shadow:0 0 0 4px rgba(140,196,238,.5)}.field textarea:is(:focus,:not(:placeholder-shown))+label{transform:translateY(-12px) scale(.82);color:var(--navy-2)}
 .agree{display:flex;gap:12px;align-items:flex-start;padding-block:8px;cursor:pointer}.agree input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:var(--navy-2)}
-@media(max-width:700px){.wheel li{width:calc(100% - 20px);transform:translateX(calc(var(--d)*var(--s)*92%)) translateZ(calc(var(--a)*-120px)) rotateY(calc(var(--d)*var(--s)*-26deg))}.wheel figure{min-height:300px}}
+@media(max-width:700px){.wheel li{width:calc(100% - 20px);transform:translateX(calc(var(--d)*var(--s)*92%)) translateZ(calc(var(--a)*-120px)) rotateY(calc(var(--d)*var(--s)*-26deg))}.wheel figure{min-height:320px;gap:26px}}
 @media(max-width:560px){.more{grid-template-columns:minmax(0,1fr)}}
 
 /* about */

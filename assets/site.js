@@ -20,18 +20,22 @@
     var list = $('#quotes'); wheel.hidden = $('#v-head').hidden = !REV.length; $('.spin-ctl').hidden = REV.length < 2; list.textContent = '';
     cards = (REV.length === 2 ? REV.concat(REV) : REV).map(function (r) {
       var add = function (tag, text, host) { var e = document.createElement(tag); e.textContent = text; host.appendChild(e); return e; }, t = function (f) { return r[f] ? r[f][l] || r[f].en || r[f].ar : ''; };
-      var li = add('li', '', list), fig = add('figure', '', li), top = add('div', '', fig);
+      var li = add('li', '', list), fig = add('figure', '', li), top = add('div', '', fig), q = t('quote'); li.className = q.length < 60 ? 'short' : q.length > 220 ? 'long' : '';
       if (r.stars) { var row = add('div', '', top); row.className = 'given'; row.setAttribute('role', 'img'); row.setAttribute('aria-label', r.stars + ' / 5'); for (var i = 1; i <= 5; i++) svg('path', { d: STAR, 'class': i <= r.stars ? 'on' : '' }, svg('svg', { viewBox: '0 0 24 24' }, row)); }
-      add('p', t('quote'), add('blockquote', '', top));
-      var by = add('figcaption', '', fig); add('strong', t('name'), by); var job = [t('role'), t('company')].filter(Boolean).join(l === 'ar' ? '، ' : ', '); if (job) add('span', job, by);
+      add('p', q, add('blockquote', '', top)).dir = 'auto';
+      var by = add('figcaption', '', fig);
+      if (r.stars) { var n = t('name').trim().split(/\s+/), f = add('i', (n[0].charAt(0) + (n.length > 1 ? n[n.length - 1].charAt(0) : '')).toUpperCase(), by); f.className = 'face-i'; f.setAttribute('aria-hidden', 'true'); }
+      add('strong', t('name'), by); var job = [t('role'), t('company')].filter(Boolean).join(l === 'ar' ? '، ' : ', '); if (job) add('span', job, by);
       if (r.note) add('small', t('note'), by);
       return li;
     });
     var m = MSG[l]; $('#v-head h2').textContent = m[REAL.length ? 'revh' : 'first']; wheel.setAttribute('aria-label', m.revs); $('#v-prev').setAttribute('aria-label', m.prev); $('#v-next').setAttribute('aria-label', m.next);
     hold(still); place();
   }
+  /* a card stays up long enough to read: about four words a second, and at least 5 seconds. Counted in half seconds */
+  var wait = 0;
   function place() {
-    var n = cards.length;
+    var n = cards.length; if (n) wait = Math.max(10, 4 + cards[turn].querySelector('blockquote').textContent.split(/\s+/).length / 2);
     cards.forEach(function (c, i) {
       var d = ((i - turn) % n + n) % n; if (d > n / 2) d -= n;
       c.style.setProperty('--d', d); c.style.setProperty('--a', Math.abs(d)); c.classList.toggle('now', d === 0); c.classList.toggle('far', Math.abs(d) > 1); c.inert = d !== 0; c.setAttribute('aria-hidden', String(d !== 0));
@@ -48,7 +52,7 @@
   wheel.addEventListener('touchend', function (e) { if (!sx) return; var x = e.changedTouches[0].clientX - sx[0], y = e.changedTouches[0].clientY - sx[1]; sx = null; if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) { spin((x < 0 ? 1 : -1) * (root.dir === 'rtl' ? -1 : 1)); hold(true); } });
   if (RM) still = true;
   drawReviews('en');
-  setInterval(function () { if (seen && !still && !over && !document.hidden && !wheel.contains(document.activeElement)) spin(1); }, 4500);
+  setInterval(function () { if (seen && !still && !over && !document.hidden && !wheel.contains(document.activeElement)) { if (--wait <= 0) spin(1); } }, 500);
 
   function applyLang(l) {
     lang = l; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
