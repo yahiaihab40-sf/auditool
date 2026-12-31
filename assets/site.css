@@ -182,7 +182,7 @@ html[dir="rtl"] .sector{padding:14px 14px 14px 24px}
 .lead-client ul{display:grid;gap:22px;flex:none}.lead-client li{padding-inline-start:22px;border-inline-start:2px solid var(--blue)}
 .lead-client strong{display:block;font:700 19px/1.35 var(--display)}.lead-client span{color:#D5E8F7;font-size:16px}
 @media(max-width:760px){.lead-client{flex-direction:column;align-items:flex-start}}
-.ribbon{direction:ltr;overflow:hidden;margin-top:20px;padding-block:12px}
+.ribbon{direction:ltr;overflow:hidden;margin-top:48px;padding-block:12px}
 .ribbon-track{display:flex;width:max-content;animation:tick 44s linear infinite}.ribbon:hover .ribbon-track{animation-play-state:paused}
 @keyframes tick{to{transform:translateX(-50%)}}
 .ribbon-group{display:flex;gap:20px;padding-inline-end:20px}
